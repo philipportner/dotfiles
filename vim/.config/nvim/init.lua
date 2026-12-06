@@ -54,8 +54,6 @@ local plugins = {
       { '<leader>gg', '<cmd>Neogit<cr>', desc = 'Show Neogit UI' },
     },
   },
-  'antiagainst/vim-tablegen',
-  'tie/llvm.vim',
   { 'miikanissi/modus-themes.nvim', lazy = false, priority = 1000 },
   'tpope/vim-surround',
   'lervag/vimtex',
@@ -88,6 +86,7 @@ local plugins = {
         'bash',
         'c',
         'cpp',
+        'java',
         'json',
         'llvm',
         'mlir',
@@ -176,6 +175,13 @@ vim.filetype.add({
   extension = {
     txt = 'markdown',
     daphne = 'llvm',
+    ll = 'llvm', -- built-in detection guesses from content and can pick lifelines
+  },
+  filename = {
+    -- LLVM lit test configs are Python
+    ['lit.cfg'] = 'python',
+    ['lit.site.cfg'] = 'python',
+    ['lit.local.cfg'] = 'python',
   },
 })
 
