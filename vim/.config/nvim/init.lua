@@ -64,6 +64,28 @@ local plugins = {
   { 'echasnovski/mini.pairs', opts = {} },
   { 'stevearc/oil.nvim', opts = { keymaps = { ['q'] = 'actions.close' } } },
   { 'MagicDuck/grug-far.nvim', opts = {} },
+  {
+    -- parser installer + queries; highlighting and folds are enabled in the FileType autocmd below
+    'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
+    lazy = false,
+    build = ':TSUpdate',
+    config = function()
+      require('nvim-treesitter').install({
+        'bash',
+        'c',
+        'cpp',
+        'json',
+        'llvm',
+        'mlir',
+        'python',
+        'rust',
+        'tablegen',
+        'toml',
+        'yaml',
+      })
+    end,
+  },
 {
   "folke/snacks.nvim",
   priority = 1000,
@@ -152,6 +174,20 @@ vim.api.nvim_create_autocmd('FileType', {
   callback = function()
     vim.opt_local.textwidth = 72
     vim.opt_local.formatoptions:append('t')
+  end,
+})
+
+-- Treesitter highlighting and folding for every filetype that has a parser
+vim.opt.foldlevelstart = 99 -- open files unfolded
+vim.api.nvim_create_autocmd('FileType', {
+  group = user_augroup,
+  callback = function(args)
+    local lang = vim.treesitter.language.get_lang(args.match)
+    if not lang or not pcall(vim.treesitter.start, args.buf, lang) then
+      return
+    end
+    vim.wo[0][0].foldmethod = 'expr'
+    vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
   end,
 })
 
