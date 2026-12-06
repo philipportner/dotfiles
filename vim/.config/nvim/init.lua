@@ -273,7 +273,6 @@ vim.opt.wrap = false
 
 vim.g.coc_disable_transparent_cursor = 1
 vim.opt.guicursor = 'n-v-c-sm:block,i-ci-ve:ver25-Cursor,r-cr-o:hor20'
-vim.opt.fillchars = { fold = '\\', vert = '|' }
 
 vim.api.nvim_create_autocmd('ColorScheme', {
   group = user_augroup,
