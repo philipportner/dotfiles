@@ -19,11 +19,11 @@ end
 rex.bind("ctrl+a>v", "pane.split", { direction = "right" })
 rex.bind("ctrl+a>b", "pane.split", { direction = "down" })
 
--- Pane focus with hjkl (mirrors: bind h/j/k/l select-pane -L/-D/-U/-R)
-rex.bind("ctrl+a>h", "pane.focus", { direction = "left" })
-rex.bind("ctrl+a>j", "pane.focus", { direction = "down" })
-rex.bind("ctrl+a>k", "pane.focus", { direction = "up" })
-rex.bind("ctrl+a>l", "pane.focus", { direction = "right" })
+-- Pane focus with cmd+hjkl
+rex.bind("cmd+h", "pane.focus", { direction = "left" })
+rex.bind("cmd+j", "pane.focus", { direction = "down" })
+rex.bind("cmd+k", "pane.focus", { direction = "up" })
+rex.bind("cmd+l", "pane.focus", { direction = "right" })
 
 -- Pane resizing with hjkl (replaces tmux M-Arrow resize-pane 5)
 rex.bind("ctrl+a>shift+h", "pane.resize", { direction = "left", amount = 5 })
