@@ -98,6 +98,11 @@ local plugins = {
       })
     end,
   },
+  {
+    -- pins the enclosing function/class header at the top of the window
+    'nvim-treesitter/nvim-treesitter-context',
+    opts = { max_lines = 3 },
+  },
 {
   "folke/snacks.nvim",
   priority = 1000,
