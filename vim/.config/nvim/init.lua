@@ -62,7 +62,7 @@ local plugins = {
     },
   },
   { 'echasnovski/mini.pairs', opts = {} },
-  { 'stevearc/oil.nvim', opts = {} },
+  { 'stevearc/oil.nvim', opts = { keymaps = { ['q'] = 'actions.close' } } },
   { 'MagicDuck/grug-far.nvim', opts = {} },
 {
   "folke/snacks.nvim",
@@ -74,7 +74,11 @@ local plugins = {
     -- or leave it empty to use the default settings
     -- refer to the configuration section below
     bigfile = { enabled = true },
-    indent = { enabled = true },
+    indent = {
+      enabled = true,
+      indent = { enabled = false },  -- no guides for every indent level
+      scope = { char = '▏' },        -- only the scope under the cursor
+    },
     input = { enabled = true },
     quickfile = { enabled = true },
     scope = { enabled = true },
@@ -284,6 +288,9 @@ vim.api.nvim_create_autocmd('ColorScheme', {
     set_hl(0, 'SignColumn', { bg = 'none' })
     set_hl(0, 'LineNr', { bg = 'none' })
     set_hl(0, 'WinSeparator', { fg = '#b74951', bg = 'none' })
+    local light = vim.o.background == 'light'
+    set_hl(0, 'SnacksIndent', { fg = light and '#e0e0e0' or '#303030' })
+    set_hl(0, 'SnacksIndentScope', { fg = light and '#9f9f9f' or '#646464' })
     set_hl(0, 'DiffviewStatusAdded', { bg = 'none' })
     set_hl(0, 'DiffviewStatusDeleted', { bg = 'none' })
   end,
