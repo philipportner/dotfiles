@@ -1,5 +1,7 @@
 vim.g.mapleader = ' '
 
+-- coc LSP sockets go here; the default macOS tmpdir path is too long for the socket limit
+vim.env.XDG_RUNTIME_DIR = vim.env.XDG_RUNTIME_DIR or "/tmp"
 local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
 if not vim.loop.fs_stat(lazypath) then
   vim.fn.system({
