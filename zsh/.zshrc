@@ -29,6 +29,9 @@ plugins=(
   docker-compose
 )
 
+# Keep one completion cache, so a changing hostname doesn't create new .zcompdump-* files
+export ZSH_COMPDUMP="$HOME/.cache/zsh/zcompdump-$ZSH_VERSION"
+
 source $ZSH/oh-my-zsh.sh
 
 export EDITOR=/opt/homebrew/bin/nvim
