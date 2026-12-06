@@ -24,7 +24,6 @@ end
 
 local plugins = {
   'rhysd/git-messenger.vim',
-  'nvim-lua/plenary.nvim',
   {
     'echasnovski/mini.icons',
     lazy = false,
@@ -42,14 +41,6 @@ local plugins = {
       { '<leader>gg', '<cmd>Neogit<cr>', desc = 'Show Neogit UI' },
     },
   },
-  {
-    'lionyxml/gitlineage.nvim',
-    dependencies = {
-      'sindrets/diffview.nvim', -- optional, for open_diff feature
-    },
-    opts = {},
-  },
-  'troydm/zoomwintab.vim',
   'antiagainst/vim-tablegen',
   'tie/llvm.vim',
   { 'miikanissi/modus-themes.nvim', lazy = false, priority = 1000 },
@@ -58,7 +49,6 @@ local plugins = {
   fzf_spec,
   { 'junegunn/fzf.vim', dependencies = { 'fzf' } },
   { 'neoclide/coc.nvim', branch = 'release' },
-  'rhysd/vim-clang-format',
   'vimwiki/vimwiki',
   {
     'folke/flash.nvim',
@@ -177,8 +167,10 @@ local function show_documentation()
 end
 
 vim.keymap.set('i', '<C-Space>', 'coc#refresh()', { expr = true, silent = true })
-vim.keymap.set('n', '<Leader>n', '<cmd>ClangFormat<CR>')
-vim.keymap.set('x', '<Leader>n', ':ClangFormat<CR>')
+vim.keymap.set('n', '<Leader>n', function()
+  vim.fn.CocActionAsync('format')
+end, { desc = 'Format buffer with coc' })
+vim.keymap.set('x', '<Leader>n', '<Plug>(coc-format-selected)', { remap = true })
 vim.keymap.set({ 'n', 'x' }, '<leader>m', '<Plug>(coc-format-selected)', { remap = true })
 vim.keymap.set(
   'i',
