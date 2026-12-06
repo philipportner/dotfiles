@@ -1,0 +1,39 @@
+[user]
+name = "philipportner"
+email = "ortner@tu-berlin.de"
+
+[ui]
+default-command = "log"
+
+[signing]
+behavior = "own"
+backend = "ssh"
+key = "~/.ssh/github.pub"
+
+[git]
+sign-on-push = true
+
+[fix.tools.clang-format]
+command = ["clang-format", "--assume-filename=$path"]
+patterns = ["glob:'**/*.c'", "glob:'**/*.h'", "glob:'**/*.cpp'"]
+
+[template-aliases]
+default_commit_description = '''
+"
+
+JJ: If applied, this commit will your <SUBJECT LINE HERE>
+JJ: Use an imperative subject: “Add”, “Fix”, “Remove”, “Refactor”.
+JJ: Capitalize the subject and omit the trailing period.
+JJ: Describe prior behavior, the problem, and the resulting behavior.
+JJ: Record non-obvious constraints, trade-offs, side effects, and alternatives.
+JJ: Include useful examples, symptoms, or error messages for bug fixes.
+JJ: Mention prerequisites or follow-up work when relevant.
+JJ: “Also” or “Additionally” may mean this should be multiple commits.
+JJ: Keep the commit focused and independently understandable.
+JJ: Put issue references and other trailers at the end.
+"
+'''
+
+[revset-aliases]
+"immutable_heads()" = "remote_bookmarks(remote=origin) | tags()"
+
