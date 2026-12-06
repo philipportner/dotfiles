@@ -287,7 +287,6 @@ vim.api.nvim_create_autocmd('ColorScheme', {
     set_hl(0, 'CursorLine', { bg = 'none' })
     set_hl(0, 'SignColumn', { bg = 'none' })
     set_hl(0, 'LineNr', { bg = 'none' })
-    set_hl(0, 'WinSeparator', { fg = '#b74951', bg = 'none' })
     local light = vim.o.background == 'light'
     set_hl(0, 'SnacksIndent', { fg = light and '#e0e0e0' or '#303030' })
     set_hl(0, 'SnacksIndentScope', { fg = light and '#9f9f9f' or '#646464' })
