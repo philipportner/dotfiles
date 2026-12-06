@@ -16,13 +16,11 @@
 	fpush = push
 [commit]
     verbose = true
-
 [core]
     editor = nvim
+		excludesFile = ~/.gitignore_global
 [grep]
 	lineNumber = true
-; [url "https://github.com/"]
-;     insteadOf = git://github.com/
 [maintenance]
 	repo = /Users/philipportner/dotfiles
 	repo = /Users/philipportner/Documents/projects/daphne
