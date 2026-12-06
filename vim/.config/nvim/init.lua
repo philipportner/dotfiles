@@ -2,6 +2,10 @@ vim.g.mapleader = ' '
 
 -- coc LSP sockets go here; the default macOS tmpdir path is too long for the socket limit
 vim.env.XDG_RUNTIME_DIR = vim.env.XDG_RUNTIME_DIR or "/tmp"
+
+-- vim-polyglot's markdown syntax lacks groups that the builtin java.vim expects for /// doc comments (E28)
+vim.g.polyglot_disabled = { 'markdown' }
+
 local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
 if not vim.loop.fs_stat(lazypath) then
   vim.fn.system({
@@ -277,8 +281,6 @@ vim.g.coc_global_extensions = {
 vim.keymap.set({ 'n', 'v', 'o', 's' }, '<Leader>gb', function()
   vim.o.background = (vim.o.background == 'dark') and 'light' or 'dark'
 end, { remap = true })
-vim.keymap.set('i', 'jj', '<esc>')
-vim.keymap.set('i', 'jk', '<esc>')
 vim.keymap.set('n', 'n', 'nzzzv')
 
 vim.keymap.set('v', '<leader>y', '"+y')
