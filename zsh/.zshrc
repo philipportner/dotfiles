@@ -58,6 +58,7 @@ alias jjst='jj st --no-pager'
 alias jjd='jj diff'
 alias jjf='jj fix'
 alias jjl='jj --no-pager'
+alias jjsi='jj split -i'
 
 obj () {
     objdump -rw -C -d $@ | nvim -
