@@ -1,0 +1,28 @@
+# ---- usability ----
+settings set stop-disassembly-display never
+settings set target.inline-breakpoint-strategy always
+settings set target.process.thread.step-avoid-regexp "std::|__cxa|dyld|libsystem|libc\\+\\+"
+
+# ---- stepping sanity ----
+# settings set target.process.thread.trace-on-exec false
+settings set target.process.thread.step-in-avoid-nodebug true
+
+# ---- output ----
+settings set frame-format "frame #${frame.index}: ${function.name-with-args}\n"
+
+# ---- performance ----
+settings set target.max-children-count 100
+settings set target.max-string-summary-length 1024
+
+# ---- convenience aliases ----
+command alias btall thread backtrace all
+command alias fr frame variable
+command alias regs register read
+command alias mem memory read
+command alias asm disassemble --frame
+
+command script import /Users/philipportner/Documents/projects/llvm-project/llvm/utils/lldbDataFormatters.py
+command script import /Users/philipportner/Documents/projects/llvm-project/mlir/utils/lldb-scripts/mlirDataFormatters.py
+command script import /Users/philipportner/.lldb/python/fzf_history.py
+
+settings set target.language c++20
