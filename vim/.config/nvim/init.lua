@@ -3,11 +3,8 @@ vim.g.mapleader = ' '
 -- coc LSP sockets go here; the default macOS tmpdir path is too long for the socket limit
 vim.env.XDG_RUNTIME_DIR = vim.env.XDG_RUNTIME_DIR or "/tmp"
 
--- vim-polyglot's markdown syntax lacks groups that the builtin java.vim expects for /// doc comments (E28)
-vim.g.polyglot_disabled = { 'markdown' }
-
 local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({
     'git',
     'clone',
@@ -26,89 +23,57 @@ if vim.fn.isdirectory(fzf_dir) == 1 then
 end
 
 local plugins = {
-  -- {
-    -- "craftzdog/solarized-osaka.nvim",
-    -- lazy = false,
-    -- priority = 1000,
-    -- opts = {},
-    -- config = function()
-      -- vim.cmd([[colorscheme solarized-osaka]])
-    -- end,
-  -- },
   'rhysd/git-messenger.vim',
-  'tpope/vim-fugitive',
-  'junegunn/gv.vim',
-  'airblade/vim-gitgutter',
   'nvim-lua/plenary.nvim',
-  'echasnovski/mini.icons',
-  'nvim-tree/nvim-web-devicons',
+  {
+    'echasnovski/mini.icons',
+    lazy = false,
+    config = function()
+      require('mini.icons').setup()
+      require('mini.icons').mock_nvim_web_devicons()
+    end,
+  },
   { 'sindrets/diffview.nvim', dependencies = { 'nvim-lua/plenary.nvim' } },
   {
     'NeogitOrg/neogit',
-    dependencies = { 'nvim-lua/plenary.nvim', 'sindrets/diffview.nvim', 'nvim-tree/nvim-web-devicons' },
+    dependencies = { 'nvim-lua/plenary.nvim', 'sindrets/diffview.nvim' },
     config = true,
     keys = {
-      { "<leader>gg", "<cmd>Neogit<cr>", desc = "Show Neogit UI" }
+      { '<leader>gg', '<cmd>Neogit<cr>', desc = 'Show Neogit UI' },
     },
   },
-  -- {
-  -- "esmuellert/codediff.nvim",
-  -- cmd = "CodeDiff",
-  -- },
   {
-      "lionyxml/gitlineage.nvim",
-      dependencies = {
-          "sindrets/diffview.nvim", -- optional, for open_diff feature
-      },
-      config = function()
-          require("gitlineage").setup()
-      end
+    'lionyxml/gitlineage.nvim',
+    dependencies = {
+      'sindrets/diffview.nvim', -- optional, for open_diff feature
+    },
+    opts = {},
   },
   'troydm/zoomwintab.vim',
-  'sheerun/vim-polyglot',
   'antiagainst/vim-tablegen',
   'tie/llvm.vim',
-  'preservim/nerdtree',
   { 'miikanissi/modus-themes.nvim', lazy = false, priority = 1000 },
   'tpope/vim-surround',
   'lervag/vimtex',
   fzf_spec,
   { 'junegunn/fzf.vim', dependencies = { 'fzf' } },
-  'scrooloose/nerdcommenter',
   { 'neoclide/coc.nvim', branch = 'release' },
   'rhysd/vim-clang-format',
   'vimwiki/vimwiki',
   {
-  "folke/flash.nvim",
-  event = "VeryLazy",
-  ---@type Flash.Config
-  opts = {},
-  keys = {
-    { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
-    { "r", mode = "o", function() require("flash").remote() end, desc = "Remote Flash" },
-    { "<c-s>", mode = { "c" }, function() require("flash").toggle() end, desc = "Toggle Flash Search" },
-  },
+    'folke/flash.nvim',
+    event = 'VeryLazy',
+    ---@type Flash.Config
+    opts = {},
+    keys = {
+      { 's', mode = { 'n', 'x', 'o' }, function() require('flash').jump() end, desc = 'Flash' },
+      { 'r', mode = 'o', function() require('flash').remote() end, desc = 'Remote Flash' },
+      { '<c-s>', mode = { 'c' }, function() require('flash').toggle() end, desc = 'Toggle Flash Search' },
     },
-  'jiangmiao/auto-pairs',
-  {
-    'stevearc/oil.nvim',
-    config = function()
-      require('oil').setup()
-    end,
   },
-  {
-    'MagicDuck/grug-far.nvim',
-    -- Note (lazy loading): grug-far.lua defers all it's requires so it's lazy by default
-    -- additional lazy config to defer loading is not really needed...
-    config = function()
-      -- optional setup call to override plugin options
-      -- alternatively you can set options with vim.g.grug_far = { ... }
-      require('grug-far').setup({
-        -- options, see Configuration section below
-        -- there are no required options atm
-      });
-end
-},
+  { 'echasnovski/mini.pairs', opts = {} },
+  { 'stevearc/oil.nvim', opts = {} },
+  { 'MagicDuck/grug-far.nvim', opts = {} },
 {
   "folke/snacks.nvim",
   priority = 1000,
@@ -142,23 +107,19 @@ end
 }
 
 require('lazy').setup(plugins)
-vim.cmd("packadd nvim.undotree")
+vim.cmd('packadd nvim.undotree')
 vim.opt.mouse = 'a'
 vim.opt.clipboard:append('unnamedplus')
-vim.opt.tags = { './tags;' }
 vim.opt.splitright = true
 vim.opt.splitbelow = true
 
 vim.opt.expandtab = true
 vim.opt.shiftwidth = 2
-vim.opt.smartindent = true
 vim.opt.tabstop = 2
 vim.opt.softtabstop = 2
 
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
-
-vim.g.NERDSpaceDelims = 1
 
 vim.g.git_messenger_floating_win_opts = { border = 'rounded' }
 vim.g.git_messenger_popup_content_margins = false
@@ -168,14 +129,11 @@ vim.g.fzf_layout = { down = '30%' }
 vim.env.FZF_PREVIEW_COMMAND = 'COLORTERM=truecolor bat --style=auto --color=always {}'
 vim.env.FZF_DEFAULT_COMMAND = 'rg --files --no-ignore --hidden --follow --glob "!.git/**"'
 vim.g.fzf_rg_options = { '--nth', '4..' }
-
-vim.cmd([[
-let g:fzf_action = {
-      \ 'ctrl-t': 'tab split',
-      \ 'ctrl-x': 'belowright split',
-      \ 'ctrl-v': 'belowright vsplit' }
-]])
-
+vim.g.fzf_action = {
+  ['ctrl-t'] = 'tab split',
+  ['ctrl-x'] = 'belowright split',
+  ['ctrl-v'] = 'belowright vsplit',
+}
 vim.g.fzf_history_dir = '~/.local/share/fzf-history'
 
 vim.api.nvim_create_user_command('GGrep', function(opts)
@@ -185,28 +143,23 @@ vim.api.nvim_create_user_command('GGrep', function(opts)
   vim.fn['fzf#vim#grep'](cmd, 0, preview, opts.bang and 1 or 0)
 end, { bang = true, nargs = '*' })
 
-vim.api.nvim_create_autocmd({"BufRead", "BufNewFile"}, {
-  pattern = "*.txt",
-  command = "set filetype=markdown"
+vim.filetype.add({
+  extension = {
+    txt = 'markdown',
+    daphne = 'llvm',
+  },
 })
 
-vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
-  pattern = '*.jjdescription',
+local user_augroup = vim.api.nvim_create_augroup('UserConfig', { clear = true })
+
+vim.api.nvim_create_autocmd('FileType', {
+  group = user_augroup,
+  pattern = 'jjdescription',
   callback = function()
     vim.opt_local.textwidth = 72
     vim.opt_local.formatoptions:append('t')
   end,
 })
-
-vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
-  pattern = '*.mlir',
-  callback = function()
-    vim.bo.filetype = 'mlir'
-  end,
-})
-
-
-vim.opt.guicursor = 'n:blinkon1'
 
 vim.cmd([[
 function! CheckBackspace() abort
@@ -224,10 +177,9 @@ local function show_documentation()
 end
 
 vim.keymap.set('i', '<C-Space>', 'coc#refresh()', { expr = true, silent = true })
-vim.keymap.set('n', '<Leader>n', ':ClangFormat<CR>', { remap = true })
-vim.keymap.set('x', '<Leader>n', ':ClangFormat<CR>', { remap = true })
-vim.keymap.set('x', '<leader>m', '<Plug>(coc-format-selected)', { remap = true })
-vim.keymap.set('n', '<leader>m', '<Plug>(coc-format-selected)', { remap = true })
+vim.keymap.set('n', '<Leader>n', '<cmd>ClangFormat<CR>')
+vim.keymap.set('x', '<Leader>n', ':ClangFormat<CR>')
+vim.keymap.set({ 'n', 'x' }, '<leader>m', '<Plug>(coc-format-selected)', { remap = true })
 vim.keymap.set(
   'i',
   '<Tab>',
@@ -252,18 +204,16 @@ vim.keymap.set('n', 'gy', '<Plug>(coc-type-definition)', { remap = true, silent 
 vim.keymap.set('n', 'gi', '<Plug>(coc-implementation)', { remap = true, silent = true })
 vim.keymap.set('n', 'gr', '<Plug>(coc-references)', { remap = true, silent = true })
 vim.keymap.set('n', 'rn', '<Plug>(coc-rename)', { remap = true })
-vim.keymap.set('n', 'ge', ':CocCommand explorer<CR>', { remap = true })
 vim.keymap.set('n', 'gk', show_documentation, { silent = true })
-vim.keymap.set('x', '<leader>a', '<Plug>(coc-codeaction-selected)', { remap = true })
-vim.keymap.set('n', '<leader>a', '<Plug>(coc-codeaction-selected)', { remap = true })
+vim.keymap.set({ 'n', 'x' }, '<leader>a', '<Plug>(coc-codeaction-selected)', { remap = true })
 vim.keymap.set('n', '<leader>qf', '<Plug>(coc-fix-current)', { remap = true })
-vim.keymap.set('n', '<leader>cc', ':<C-u>CocList commands<cr>', { silent = true })
-vim.keymap.set('n', '<leader>o', ':CocOutline<CR>')
-vim.keymap.set('n', '<leader>O', ':<C-u>CocList --normal outline<cr>', { silent = true, desc = 'Coc outline list' })
-vim.keymap.set('n', '<leader>s', ':<C-u>CocList -I symbols<cr>', { silent = true })
-vim.keymap.set('n', '<leader>j', ':<C-u>CocNext<CR>', { silent = true })
-vim.keymap.set('n', '<leader>k', ':<C-u>CocPrev<CR>', { silent = true })
-vim.keymap.set("n", "<leader>cl", "<Plug>(coc-codelens-action)", { silent = true, remap = true })
+vim.keymap.set('n', '<leader>cc', '<cmd>CocList commands<CR>', { silent = true })
+vim.keymap.set('n', '<leader>o', '<cmd>CocOutline<CR>')
+vim.keymap.set('n', '<leader>O', '<cmd>CocList --normal outline<CR>', { silent = true, desc = 'Coc outline list' })
+vim.keymap.set('n', '<leader>s', '<cmd>CocList -I symbols<CR>', { silent = true })
+vim.keymap.set('n', '<leader>j', '<cmd>CocNext<CR>', { silent = true })
+vim.keymap.set('n', '<leader>k', '<cmd>CocPrev<CR>', { silent = true })
+vim.keymap.set('n', '<leader>cl', '<Plug>(coc-codelens-action)', { silent = true, remap = true })
 
 vim.g.coc_global_extensions = {
   'coc-clangd',
@@ -274,111 +224,78 @@ vim.g.coc_global_extensions = {
   'coc-snippets',
   'coc-texlab',
   'coc-vimlsp',
-  'coc-git',
   'coc-rust-analyzer',
 }
 
-vim.keymap.set({ 'n', 'v', 'o', 's' }, '<Leader>gb', function()
+vim.keymap.set('n', '<Leader>gb', function()
   vim.o.background = (vim.o.background == 'dark') and 'light' or 'dark'
-end, { remap = true })
+end)
 vim.keymap.set('n', 'n', 'nzzzv')
-
-vim.keymap.set('v', '<leader>y', '"+y')
-vim.keymap.set('n', '<leader>Y', '"+yg_')
-vim.keymap.set('n', '<leader>y', '"+y')
-vim.keymap.set('n', '<leader>p', '"+p')
-vim.keymap.set('n', '<leader>P', '"+P')
-vim.keymap.set('v', '<leader>p', '"+p')
-vim.keymap.set('v', '<leader>P', '"+P')
 
 vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
 
+vim.keymap.set('n', '<leader>gr', '<cmd>diffget REMOTE<CR>')
 
-vim.keymap.set('n', '<leader>gr', ':diffget REMOTE<CR>', { remap = true })
-vim.keymap.set('n', '<leader>gs', ':G<CR>', { remap = true })
-vim.keymap.set('n', '<leader>gc', ':GCommit<CR>', { remap = true })
-vim.keymap.set('n', '<leader>gv', '<Plug>(GitGutterPreviewHunk)', { remap = true })
-vim.keymap.set('n', '<leader>gn', '<Plug>(GitGutterNextHunk)', { remap = true })
-vim.keymap.set('n', '<leader>gp', '<Plug>(GitGutterPrevHunk)', { remap = true })
-vim.keymap.set('n', '<leader>ga', '<Plug>(GitGutterStageHunk)', { remap = true })
-vim.keymap.set('n', '<leader>gd', '<Plug>(GitGutterUndoHunk)', { remap = true })
-
-vim.keymap.set({ 'n', 'v', 'o', 's' }, 'q:', ':q', { remap = true })
-vim.keymap.set({ 'n', 'v', 'o', 's' }, ':W', ':w', { remap = true })
-vim.keymap.set({ 'n', 'v', 'o', 's' }, ':E', ':e', { remap = true })
-vim.keymap.set({ 'n', 'v', 'o', 's' }, ':Q', ':q', { remap = true })
+vim.keymap.set('n', 'q:', ':q')
+vim.api.nvim_create_user_command('W', 'w', {})
+vim.api.nvim_create_user_command('E', 'e', {})
+vim.api.nvim_create_user_command('Q', 'q', {})
 
 vim.keymap.set('n', '<leader>cr', ':%s/\\<<C-r><C-w>\\>/')
 vim.keymap.set('v', '<leader>cr', 'y:%s/<C-r>"/')
 
-vim.keymap.set({ 'n', 'v', 'o', 's' }, '<left>', ':5winc ><CR>', { remap = true })
-vim.keymap.set({ 'n', 'v', 'o', 's' }, '<right>', ':5winc <<CR>', { remap = true })
-vim.keymap.set({ 'n', 'v', 'o', 's' }, '<down>', ':5winc +<CR>', { remap = true })
-vim.keymap.set({ 'n', 'v', 'o', 's' }, '<up>', ':5winc -<CR>', { remap = true })
+vim.keymap.set('n', '<left>', '<cmd>5winc ><CR>')
+vim.keymap.set('n', '<right>', '<cmd>5winc <<CR>')
+vim.keymap.set('n', '<down>', '<cmd>5winc +<CR>')
+vim.keymap.set('n', '<up>', '<cmd>5winc -<CR>')
 
 vim.keymap.set('n', 'j', 'gj')
 vim.keymap.set('n', 'k', 'gk')
 
-vim.keymap.set({ 'n', 'v', 'o', 's' }, '<C-j>', '<C-w>j')
-vim.keymap.set({ 'n', 'v', 'o', 's' }, '<C-k>', '<C-w>k')
-vim.keymap.set({ 'n', 'v', 'o', 's' }, '<C-l>', '<C-w>l')
-vim.keymap.set({ 'n', 'v', 'o', 's' }, '<C-h>', '<C-w>h')
+vim.keymap.set({ 'n', 'x' }, '<C-j>', '<C-w>j')
+vim.keymap.set({ 'n', 'x' }, '<C-k>', '<C-w>k')
+vim.keymap.set({ 'n', 'x' }, '<C-l>', '<C-w>l')
+vim.keymap.set({ 'n', 'x' }, '<C-h>', '<C-w>h')
 
-vim.keymap.set({ 'n', 'v', 'o', 's' }, '<Leader>h', ':<C-u>split<CR>')
-vim.keymap.set({ 'n', 'v', 'o', 's' }, '<Leader>v', ':<C-u>vsplit<CR>')
+vim.keymap.set('n', '<Leader>h', '<cmd>split<CR>')
+vim.keymap.set('n', '<Leader>v', '<cmd>vsplit<CR>')
 
-vim.keymap.set('n', '<leader>b', ':Buffers<CR>', { silent = true })
-vim.keymap.set('n', '<leader><space>', ':noh<cr>', { silent = true })
-vim.keymap.set('n', '<leader>p', ':Files<CR>', { silent = true })
-vim.keymap.set('n', '<leader>t', ':GFiles<CR>', { silent = true })
+vim.keymap.set('n', '<leader>b', '<cmd>Buffers<CR>', { silent = true })
+vim.keymap.set('n', '<leader><space>', '<cmd>noh<CR>', { silent = true })
+vim.keymap.set('n', '<leader>p', '<cmd>Files<CR>', { silent = true })
+vim.keymap.set('n', '<leader>t', '<cmd>GFiles<CR>', { silent = true })
 vim.keymap.set('n', '<leader>r', '<cmd>Rg<CR>', { silent = true })
 vim.keymap.set('n', '<leader>R', '<cmd>RG<CR>', { silent = true })
 vim.keymap.set('n', '<Leader>*', ':Rg <C-R><C-W><CR>', { silent = true })
-vim.keymap.set('n', '<C-n>', ':NERDTreeToggle<CR>')
+vim.keymap.set('n', '-', '<cmd>Oil<CR>', { desc = 'Open parent directory' })
 
 vim.keymap.set('v', 'J', ":m '>+1<CR>gv=gv")
 vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv")
 
-vim.opt.termguicolors = true
 vim.env.BAT_THEME = 'modus'
 vim.opt.wrap = false
-vim.opt.ruler = true
 
 vim.g.coc_disable_transparent_cursor = 1
 vim.opt.guicursor = 'n-v-c-sm:block,i-ci-ve:ver25-Cursor,r-cr-o:hor20'
+vim.opt.fillchars = { fold = '\\', vert = '|' }
+
+vim.api.nvim_create_autocmd('ColorScheme', {
+  group = user_augroup,
+  callback = function()
+    local set_hl = vim.api.nvim_set_hl
+    set_hl(0, 'StatusLine', { bg = '#000087', fg = '#ffffff' })
+    if vim.o.background == 'light' then
+      set_hl(0, 'NormalNC', { bg = '#ffffff' })
+    end
+    set_hl(0, 'CursorLineNr', { bg = 'none' })
+    set_hl(0, 'CursorLine', { bg = 'none' })
+    set_hl(0, 'SignColumn', { bg = 'none' })
+    set_hl(0, 'LineNr', { bg = 'none' })
+    set_hl(0, 'WinSeparator', { fg = '#b74951', bg = 'none' })
+    set_hl(0, 'DiffviewStatusAdded', { bg = 'none' })
+    set_hl(0, 'DiffviewStatusDeleted', { bg = 'none' })
+  end,
+})
 
 vim.opt.background = 'light'
-vim.cmd('colorscheme modus')
-
-vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
-  group = augroup,
-  pattern = '*.daphne',
-  callback = function()
-    vim.bo.filetype = 'llvm'
-  end,
-})
-
-vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
-  group = augroup,
-  pattern = { '*.cu', '*.cuh' },
-  callback = function()
-    vim.bo.filetype = 'cuda'
-  end,
-})
-
-vim.cmd('hi StatusLine guibg=#000087 guifg=#ffffff')
-vim.cmd('hi NormalNC guibg=#ffffff')
-vim.cmd('hi cursorlinenr guibg=none ctermbg=none')
-vim.cmd('hi cursorline guibg=none ctermbg=none cterm=none')
-vim.cmd('hi signcolumn guibg=none ctermbg=none')
-vim.cmd('hi linenr guibg=none ctermbg=none')
-vim.cmd('hi VertSplit gui=none guibg=none guifg=b74951 ctermbg=none')
-vim.cmd('hi GitGutterAdd guifg=#8ec07c guibg=none')
-vim.cmd('hi GitGutterChange guifg=#83a598 guibg=none')
-vim.cmd('hi GitGutterDelete guifg=#fb4934 guibg=none')
-vim.cmd('hi DiffviewStatusAdded guibg=none')
-vim.cmd('hi DiffviewStatusDeleted guibg=none')
-
-vim.opt.fillchars = { fold = '\\' }
-vim.opt.fillchars = { vert = '|' }
-vim.opt.laststatus = 2
+vim.cmd.colorscheme('modus')
