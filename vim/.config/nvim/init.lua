@@ -32,12 +32,16 @@ local plugins = {
       signs = {
         add = { text = '▌' },
         change = { text = '▌' },
-        delete = { text = '▌' },
+        delete = { text = '🬏' },
+        topdelete = { text = '🬀' },
+        changedelete = { text = '▌' },
       },
       signs_staged = {
         add = { text = '▌' },
         change = { text = '▌' },
-        delete = { text = '▌' },
+        delete = { text = '🬏' },
+        topdelete = { text = '🬀' },
+        changedelete = { text = '▌' },
       },
     },
     keys = {
