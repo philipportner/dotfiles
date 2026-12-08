@@ -10,8 +10,8 @@ behavior = "own"
 backend = "ssh"
 key = "~/.ssh/github.pub"
 
-[git]
-sign-on-push = true
+[revsets]
+git-sign-on-push = "~signed() & mine()"
 
 [fix.tools.clang-format]
 command = ["clang-format", "--assume-filename=$path"]
