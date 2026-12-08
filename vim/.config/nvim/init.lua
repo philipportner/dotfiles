@@ -28,7 +28,18 @@ local plugins = {
     -- git change markers in the sign column, plus hunk navigation and actions
     'lewis6991/gitsigns.nvim',
     lazy = false,
-    opts = {},
+    opts = {
+      signs = {
+        add = { text = '▌' },
+        change = { text = '▌' },
+        delete = { text = '▌' },
+      },
+      signs_staged = {
+        add = { text = '▌' },
+        change = { text = '▌' },
+        delete = { text = '▌' },
+      },
+    },
     keys = {
       { '<leader>gn', function() require('gitsigns').nav_hunk('next') end, desc = 'Next git hunk' },
       { '<leader>gp', function() require('gitsigns').nav_hunk('prev') end, desc = 'Previous git hunk' },
@@ -349,12 +360,10 @@ vim.api.nvim_create_autocmd('ColorScheme', {
     local light = vim.o.background == 'light'
     set_hl(0, 'SnacksIndent', { fg = light and '#e0e0e0' or '#303030' })
     set_hl(0, 'SnacksIndentScope', { fg = light and '#9f9f9f' or '#646464' })
-    if light then
-      -- git signs: modus-operandi foreground colours without the background
-      set_hl(0, 'GitSignsAdd', { fg = '#006700' })
-      set_hl(0, 'GitSignsChange', { fg = '#655000' })
-      set_hl(0, 'GitSignsDelete', { fg = '#aa2222' })
-    end
+    -- vibrant git signs (green add, blue change, red delete)
+    set_hl(0, 'GitSignsAdd', { fg = light and '#22c55e' or '#4ade80' })
+    set_hl(0, 'GitSignsChange', { fg = light and '#3b82f6' or '#60a5fa' })
+    set_hl(0, 'GitSignsDelete', { fg = light and '#ef4444' or '#f87171' })
     set_hl(0, 'DiffviewStatusAdded', { bg = 'none' })
     set_hl(0, 'DiffviewStatusDeleted', { bg = 'none' })
   end,
